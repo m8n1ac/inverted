@@ -1,39 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { EPISODES } from '../data/episodes.ts';
 
 const FRAMEWORK = [
   { numeral: 'I',   question: 'What were we conditioned to believe?' },
   { numeral: 'II',  question: 'What is the actual truth?' },
   { numeral: 'III', question: 'Why?' },
-];
-
-const EPISODES = [
-  { n: 1,  slug: '01', title: 'Sweet Christian Second Mom',            topic: 'Christian Zionism',
-    blurb: 'In which a very nice church lady has some extremely specific opinions about prophecy.' },
-  { n: 2,  slug: '02', title: 'Globe Earth vs. Flat Earth',            topic: 'NASA Moon Landings',
-    blurb: 'The hosts purchase a spirit level and take it on a commercial flight. Science ensues.' },
-  { n: 3,  slug: '03', title: 'The Federal Reserve',                   topic: 'Jekyll Island / Fiat Currency',
-    blurb: 'A duck hunt, a private island, and the world’s least relaxing offsite.' },
-  { n: 4,  slug: '04', title: 'World War I & II',                      topic: 'Rothschild Funding / Hitler',
-    blurb: 'Follow the money. Lose the plot. Repeat for two world wars.' },
-  { n: 5,  slug: '05', title: '9/11',                                  topic: 'Dancing Israelis / Controlled Demolition',
-    blurb: 'Jet fuel, steel beams, and other phrases guaranteed to ruin Thanksgiving.' },
-  { n: 6,  slug: '06', title: 'JFK',                                   topic: 'Greenbacks / Last True President',
-    blurb: 'The executive order your uncle has memorized, recited from a grassy knoll.' },
-  { n: 7,  slug: '07', title: 'October 7',                             topic: 'Stand-Down Order / Bibi Funded Hamas',
-    blurb: 'A timeline so convenient it practically comes with a loyalty card.' },
-  { n: 8,  slug: '08', title: 'Epstein Island',                        topic: 'Mossad Blackmail Ring',
-    blurb: 'An island with a flight log everyone signed and nobody remembers.' },
-  { n: 9,  slug: '09', title: 'NASA',                                  topic: 'Fake Moon Landing / Flat Earth Deep Dive',
-    blurb: 'Back to the moon — or rather, conspicuously not. A sequel deep-dive.' },
-  { n: 10, slug: '10', title: 'The Contra Wars',                       topic: 'MLK Assassination',
-    blurb: 'Cocaine, contras, and a memo absolutely nobody was supposed to read.' },
-  { n: 11, slug: '11', title: 'Underground Tunnels & DUMBs',           topic: 'Deep Underground Military Bases',
-    blurb: 'What’s under the airport? Probably luggage. PROBABLY.' },
-  { n: 12, slug: '12', title: 'Tartaria',                              topic: 'Mud Floods / Free Energy / Tesla',
-    blurb: 'The architectural style that launched a thousand YouTube channels.' },
-  { n: 13, slug: '13', title: 'The 13-Month Calendar',                 topic: 'Suppressed Natural Time',
-    blurb: 'Thirteen months, zero problems, claims man selling calendars.' },
 ];
 ---
 
@@ -80,7 +52,7 @@ const EPISODES = [
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {EPISODES.map(({ n, slug, title, topic, blurb }) => (
         <a
-          href={`/episodes/${slug}`}
+          href={`/episode/${slug}`}
           class="group flex flex-col bg-surface border border-border p-6 transition-all duration-200 hover:border-gold hover:-translate-y-1"
         >
           <span class="font-mono text-gold text-sm tracking-widest">
