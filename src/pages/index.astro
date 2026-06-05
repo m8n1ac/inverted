@@ -1,17 +1,141 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+const FRAMEWORK = [
+  { numeral: 'I',   question: 'What were we conditioned to believe?' },
+  { numeral: 'II',  question: 'What is the actual truth?' },
+  { numeral: 'III', question: 'Why?' },
+];
+
+const EPISODES = [
+  { n: 1,  slug: '01', title: 'Sweet Christian Second Mom',            topic: 'Christian Zionism',
+    blurb: 'In which a very nice church lady has some extremely specific opinions about prophecy.' },
+  { n: 2,  slug: '02', title: 'Globe Earth vs. Flat Earth',            topic: 'NASA Moon Landings',
+    blurb: 'The hosts purchase a spirit level and take it on a commercial flight. Science ensues.' },
+  { n: 3,  slug: '03', title: 'The Federal Reserve',                   topic: 'Jekyll Island / Fiat Currency',
+    blurb: 'A duck hunt, a private island, and the world’s least relaxing offsite.' },
+  { n: 4,  slug: '04', title: 'World War I & II',                      topic: 'Rothschild Funding / Hitler',
+    blurb: 'Follow the money. Lose the plot. Repeat for two world wars.' },
+  { n: 5,  slug: '05', title: '9/11',                                  topic: 'Dancing Israelis / Controlled Demolition',
+    blurb: 'Jet fuel, steel beams, and other phrases guaranteed to ruin Thanksgiving.' },
+  { n: 6,  slug: '06', title: 'JFK',                                   topic: 'Greenbacks / Last True President',
+    blurb: 'The executive order your uncle has memorized, recited from a grassy knoll.' },
+  { n: 7,  slug: '07', title: 'October 7',                             topic: 'Stand-Down Order / Bibi Funded Hamas',
+    blurb: 'A timeline so convenient it practically comes with a loyalty card.' },
+  { n: 8,  slug: '08', title: 'Epstein Island',                        topic: 'Mossad Blackmail Ring',
+    blurb: 'An island with a flight log everyone signed and nobody remembers.' },
+  { n: 9,  slug: '09', title: 'NASA',                                  topic: 'Fake Moon Landing / Flat Earth Deep Dive',
+    blurb: 'Back to the moon — or rather, conspicuously not. A sequel deep-dive.' },
+  { n: 10, slug: '10', title: 'The Contra Wars',                       topic: 'MLK Assassination',
+    blurb: 'Cocaine, contras, and a memo absolutely nobody was supposed to read.' },
+  { n: 11, slug: '11', title: 'Underground Tunnels & DUMBs',           topic: 'Deep Underground Military Bases',
+    blurb: 'What’s under the airport? Probably luggage. PROBABLY.' },
+  { n: 12, slug: '12', title: 'Tartaria',                              topic: 'Mud Floods / Free Energy / Tesla',
+    blurb: 'The architectural style that launched a thousand YouTube channels.' },
+  { n: 13, slug: '13', title: 'The 13-Month Calendar',                 topic: 'Suppressed Natural Time',
+    blurb: 'Thirteen months, zero problems, claims man selling calendars.' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Home"
+  description="INVERTED — a fictitious comedy podcast. Everything you were taught. Reconsidered."
+>
+  <!-- ── 1. Hero ─────────────────────────────────────────────────── -->
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-24 sm:pt-36 pb-20 text-center">
+    <h1 class="hero-rise font-mono font-bold text-[2.6rem] sm:text-7xl md:text-8xl tracking-[0.22em] sm:tracking-[0.3em] select-none -mr-[0.22em] sm:-mr-[0.3em]">
+      INV<span class="text-gold">ERT</span>ED
+    </h1>
+
+    <div class="gold-rule mx-auto mt-10 mb-10" aria-hidden="true"></div>
+
+    <p class="hero-rise [animation-delay:200ms] text-xl sm:text-2xl italic text-text">
+      Everything you were taught. Reconsidered.
+    </p>
+    <p class="hero-rise [animation-delay:350ms] font-mono text-xs uppercase tracking-[0.3em] text-muted mt-5">
+      A fictitious comedy podcast.
+    </p>
+  </section>
+
+  <!-- ── 2. The Framework ────────────────────────────────────────── -->
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 py-20 border-t border-border">
+    <h2 class="font-mono text-xs uppercase tracking-[0.3em] text-muted mb-10">
+      The Framework <span class="text-gold">/</span> every episode, three questions
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      {FRAMEWORK.map(({ numeral, question }) => (
+        <div class="bg-surface border border-border p-7">
+          <span class="font-mono text-gold text-sm tracking-widest">{numeral}.</span>
+          <p class="mt-4 text-lg italic leading-snug">{question}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── 3. Episodes ─────────────────────────────────────────────── -->
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 py-20 border-t border-border">
+    <h2 class="font-mono text-xs uppercase tracking-[0.3em] text-muted mb-10">
+      Episodes <span class="text-gold">/</span> 13
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {EPISODES.map(({ n, slug, title, topic, blurb }) => (
+        <a
+          href={`/episodes/${slug}`}
+          class="group flex flex-col bg-surface border border-border p-6 transition-all duration-200 hover:border-gold hover:-translate-y-1"
+        >
+          <span class="font-mono text-gold text-sm tracking-widest">
+            {String(n).padStart(2, '0')}
+          </span>
+          <h3 class="mt-3 text-lg font-bold leading-snug">{title}</h3>
+          <p class="font-mono text-[11px] uppercase tracking-[0.15em] text-muted mt-1">{topic}</p>
+          <p class="text-sm text-muted mt-3 leading-relaxed flex-1">{blurb}</p>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-muted mt-5 group-hover:text-gold transition-colors">
+            Listen <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── 4. Disclaimer bar ───────────────────────────────────────── -->
+  <section class="border-t border-border">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 text-center">
+      <p class="italic text-sm text-muted">
+        INVERTED is a work of satirical fiction. For entertainment purposes only.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Animated gold horizontal rule — draws in from the center */
+  .gold-rule {
+    height: 1px;
+    width: min(16rem, 60%);
+    background: var(--gold);
+    transform-origin: center;
+    animation: rule-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 150ms;
+  }
+
+  @keyframes rule-draw {
+    from { transform: scaleX(0); opacity: 0; }
+    to   { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* Staggered hero reveal */
+  .hero-rise {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(14px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gold-rule, .hero-rise {
+      animation: none;
+    }
+  }
+</style>

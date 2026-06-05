@@ -1,0 +1,86 @@
+---
+const LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/episodes', label: 'Episodes' },
+  { href: '/about', label: 'About' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-50 bg-bg/95 backdrop-blur-sm border-b border-border">
+  <nav class="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16" aria-label="Main">
+
+    <!-- Wordmark -->
+    <a href="/" class="font-mono text-lg font-bold tracking-[0.35em] text-text select-none">
+      INV<span class="text-gold">ERT</span>ED
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden sm:flex items-center gap-8">
+      {LINKS.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={isActive(href) ? 'page' : undefined}
+            class:list={[
+              'font-mono text-xs uppercase tracking-[0.2em] py-[1.35rem] border-b-2 transition-colors',
+              isActive(href)
+                ? 'text-gold border-gold'
+                : 'text-muted border-transparent hover:text-text',
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="nav-toggle"
+      type="button"
+      class="sm:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] group"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      <span class="block w-5 h-px bg-text transition-transform group-aria-expanded:translate-y-[6px] group-aria-expanded:rotate-45"></span>
+      <span class="block w-5 h-px bg-text transition-opacity group-aria-expanded:opacity-0"></span>
+      <span class="block w-5 h-px bg-text transition-transform group-aria-expanded:-translate-y-[6px] group-aria-expanded:-rotate-45"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden sm:hidden border-t border-border bg-surface">
+    <ul class="px-5 py-3">
+      {LINKS.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={isActive(href) ? 'page' : undefined}
+            class:list={[
+              'block py-3 font-mono text-sm uppercase tracking-[0.2em] border-b border-border last:border-b-0',
+              isActive(href) ? 'text-gold' : 'text-muted',
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    menu?.classList.toggle('hidden', open);
+  });
+</script>

@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ── Inverted design tokens ───────────────────────────────────────── */
+:root {
+  --gold:    #c8a45a;
+  --bg:      #0a0a0a;
+  --surface: #111111;
+  --border:  #222222;
+  --muted:   #666666;
+  --text:    #e8e4dc;
+}
+
+/* Expose tokens to Tailwind v4 utilities (text-gold, bg-surface, …) */
+@theme {
+  --color-gold:    #c8a45a;
+  --color-bg:      #0a0a0a;
+  --color-surface: #111111;
+  --color-border:  #222222;
+  --color-muted:   #666666;
+  --color-text:    #e8e4dc;
+
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Mono is the site's "annotation" voice — labels, metadata, fine print */
+code, kbd, samp, .mono {
+  font-family: var(--font-mono);
+}
+
+/* Gold underline offset tuned for Georgia's descenders */
+a {
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
