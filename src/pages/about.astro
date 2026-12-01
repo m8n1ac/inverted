@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="INVERTED Archive — a structured presentation of alternative historical accounts."
+>
+  <section class="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+
+    <!-- ── The project ─────────────────────────────────────────── -->
+    <header class="mb-14">
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gold mb-4">The Inverted Archive</p>
+      <h1 class="text-4xl sm:text-5xl font-bold leading-tight">
+        Everything you were taught.<br />
+        <span class="italic">The record, reconsidered.</span>
+      </h1>
+    </header>
+
+    <div class="space-y-5 text-lg leading-relaxed">
+      <p>
+        <span class="font-mono font-bold tracking-[0.2em]">INV<span class="text-gold">ERT</span>ED</span>
+        is a structured archive of alternative historical accounts. Each entry isolates a major
+        institutional or scientific narrative and reconstructs the case against the received version
+        using the same three-question structure.
+      </p>
+    </div>
+
+    <!-- ── The method ──────────────────────────────────────────── -->
+    <h2 class="font-mono text-xs uppercase tracking-[0.3em] text-muted mt-20 mb-8">
+      The Method <span class="text-gold">/</span> three questions, fixed order
+    </h2>
+
+    <div class="space-y-8">
+      <div class="border-l-2 border-gold pl-6 sm:pl-8 py-1">
+        <h3 class="font-mono text-xs uppercase tracking-[0.25em] text-gold mb-3">I. What were we conditioned to believe?</h3>
+        <p class="leading-relaxed">The official or mainstream account as transmitted through education, media, and institutional channels. This section states the narrative that the majority of the population accepts as settled.</p>
+      </div>
+      <div class="border-l-2 pl-6 sm:pl-8 py-1" style="border-color: #4a9463">
+        <h3 class="font-mono text-xs uppercase tracking-[0.25em] mb-3" style="color: #4a9463">II. What is the actual truth?</h3>
+        <p class="leading-relaxed">The counter-record: documents, physical observations, timelines, and institutional actions that contradict or undermine the conditioned account. Presented as the operative reality.</p>
+      </div>
+      <div class="border-l-2 pl-6 sm:pl-8 py-1" style="border-color: #a04040">
+        <h3 class="font-mono text-xs uppercase tracking-[0.25em] mb-3" style="color: #a04040">III. Why?</h3>
+        <p class="leading-relaxed">The structural incentives, mechanisms of suppression, and beneficiaries that explain why the conditioned account persists and why the counter-record is excluded from official channels.</p>
+      </div>
+    </div>
+
+    <p class="text-center mt-12">
+      <a href="/episodes" class="font-mono text-xs uppercase tracking-[0.2em] text-muted hover:text-gold transition-colors">
+        Enter the Archive &rarr;
+      </a>
+    </p>
+
+  </section>
+</BaseLayout>

@@ -11,7 +11,7 @@ const FRAMEWORK = [
 
 <BaseLayout
   title="Home"
-  description="INVERTED — a fictitious comedy podcast. Everything you were taught. Reconsidered."
+  description="INVERTED — The record reconsidered. A structured archive of alternative historical accounts."
 >
   <!-- ── 1. Hero ─────────────────────────────────────────────────── -->
   <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-24 sm:pt-36 pb-20 text-center">
@@ -22,17 +22,17 @@ const FRAMEWORK = [
     <div class="gold-rule mx-auto mt-10 mb-10" aria-hidden="true"></div>
 
     <p class="hero-rise [animation-delay:200ms] text-xl sm:text-2xl italic text-text">
-      Everything you were taught. Reconsidered.
+      Everything you were taught. The record reconsidered.
     </p>
     <p class="hero-rise [animation-delay:350ms] font-mono text-xs uppercase tracking-[0.3em] text-muted mt-5">
-      A fictitious comedy podcast.
+      A structured archive of alternative accounts.
     </p>
   </section>
 
   <!-- ── 2. The Framework ────────────────────────────────────────── -->
   <section class="max-w-5xl mx-auto px-5 sm:px-8 py-20 border-t border-border">
     <h2 class="font-mono text-xs uppercase tracking-[0.3em] text-muted mb-10">
-      The Framework <span class="text-gold">/</span> every episode, three questions
+      The Framework <span class="text-gold">/</span> every entry, three questions
     </h2>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
       {FRAMEWORK.map(({ numeral, question }) => (
@@ -44,10 +44,10 @@ const FRAMEWORK = [
     </div>
   </section>
 
-  <!-- ── 3. Episodes ─────────────────────────────────────────────── -->
+  <!-- ── 3. Archive entries ──────────────────────────────────────── -->
   <section class="max-w-5xl mx-auto px-5 sm:px-8 py-20 border-t border-border">
     <h2 class="font-mono text-xs uppercase tracking-[0.3em] text-muted mb-10">
-      Episodes <span class="text-gold">/</span> 13
+      The Archive <span class="text-gold">/</span> {EPISODES.length} entries
     </h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {EPISODES.map(({ n, slug, title, topic, blurb }) => (
@@ -62,21 +62,13 @@ const FRAMEWORK = [
           <p class="font-mono text-[11px] uppercase tracking-[0.15em] text-muted mt-1">{topic}</p>
           <p class="text-sm text-muted mt-3 leading-relaxed flex-1">{blurb}</p>
           <span class="font-mono text-xs uppercase tracking-[0.2em] text-muted mt-5 group-hover:text-gold transition-colors">
-            Listen <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+            Examine <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
           </span>
         </a>
       ))}
     </div>
   </section>
 
-  <!-- ── 4. Disclaimer bar ───────────────────────────────────────── -->
-  <section class="border-t border-border">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 text-center">
-      <p class="italic text-sm text-muted">
-        INVERTED is a work of satirical fiction. For entertainment purposes only.
-      </p>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>

@@ -3,19 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { EPISODES, episodeByNumber } from '../data/episodes.ts';
 
 interface Topic {
-  /** Optional segment heading, e.g. "Flat Earth" */
+  /** Optional segment heading */
   heading?: string;
-  /** The received wisdom — "What were we conditioned to believe?" */
+  /** The received or official narrative — "What were we conditioned to believe?" */
   conditioned: string;
-  /** The hosts' counter-narrative — one paragraph per array item. This is the punchline section. */
+  /** The counter-record — one paragraph per array item */
   truth: string[];
-  /** The motive — "Why?" */
+  /** Structural incentives and mechanisms — "Why?" */
   why: string;
-}
-
-interface Quote {
-  host: string;
-  line: string;
 }
 
 interface Props {
@@ -23,16 +18,12 @@ interface Props {
   episodeNumber: string;
   title: string;
   subtitle: string;
-  /** Funny episode blurb, rendered under the header */
-  blurb?: string;
+  /** Optional introductory paragraph */
+  intro?: string;
   topics: Topic[];
-  /** Host quotes / moments from the episode */
-  quotes?: Quote[];
-  /** Ironic sponsor tag, e.g. "LevelHead™ Brand Spirit Levels" */
-  sponsor?: string;
 }
 
-const { episodeNumber, title, subtitle, blurb, topics, quotes, sponsor } = Astro.props;
+const { episodeNumber, title, subtitle, intro, topics } = Astro.props;
 
 const n = parseInt(episodeNumber, 10);
 const pad = (x: number) => String(x).padStart(2, '0');
@@ -49,7 +40,7 @@ const SECTIONS = [
 
 <BaseLayout
   title={title}
-  description={`${subtitle} — INVERTED, a fictitious comedy podcast. Episode ${episodeNumber}.`}
+  description={`${subtitle} — INVERTED. Episode ${episodeNumber}.`}
   episode={{ number: n }}
 >
   <article class="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
@@ -57,7 +48,7 @@ const SECTIONS = [
     <!-- ── Episode header ──────────────────────────────────────── -->
     <header class="mb-14">
       <a href="/episodes" class="font-mono text-xs uppercase tracking-[0.2em] text-muted hover:text-gold transition-colors">
-        &larr; All episodes
+        &larr; All entries
       </a>
 
       <div class="flex items-start gap-5 mt-8">
@@ -70,8 +61,8 @@ const SECTIONS = [
         </div>
       </div>
 
-      {blurb && (
-        <p class="mt-8 text-lg leading-relaxed border-t border-border pt-8">{blurb}</p>
+      {intro && (
+        <p class="mt-8 text-lg leading-relaxed border-t border-border pt-8">{intro}</p>
       )}
     </header>
 
@@ -113,45 +104,8 @@ const SECTIONS = [
       ))}
     </div>
 
-    <!-- ── Field recordings: host quotes ───────────────────────── -->
-    {quotes && quotes.length > 0 && (
-      <section class="mt-20">
-        <h2 class="font-mono text-xs uppercase tracking-[0.3em] text-muted mb-8">
-          Field Recordings <span class="text-gold">/</span> moments from the episode
-        </h2>
-        <div class="space-y-5">
-          {quotes.map(({ host, line }) => (
-            <figure class="bg-surface border border-border p-6">
-              <blockquote class="italic text-lg leading-relaxed">
-                <span class="text-gold select-none" aria-hidden="true">&ldquo;</span>{line}<span class="text-gold select-none" aria-hidden="true">&rdquo;</span>
-              </blockquote>
-              <figcaption class="font-mono text-xs uppercase tracking-[0.2em] text-muted mt-4">
-                &mdash; {host}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- ── Sponsor tag ─────────────────────────────────────────── -->
-    {sponsor && (
-      <p class="mt-16 text-center font-mono text-xs uppercase tracking-[0.25em] text-muted">
-        Brought to you by <span class="text-gold">{sponsor}</span>
-      </p>
-    )}
-
-    <!-- ── Disclaimer ──────────────────────────────────────────── -->
-    <aside class="mt-12 bg-surface border border-border p-6 sm:p-8">
-      <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-muted mb-3">Disclaimer</p>
-      <p class="italic text-sm text-muted leading-relaxed">
-        The content on this page is satirical and fictitious in nature.
-        Presented for entertainment and comedic purposes only.
-      </p>
-    </aside>
-
     <!-- ── Prev / Next navigation ──────────────────────────────── -->
-    <nav class="mt-12 pt-8 border-t border-border flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.2em]" aria-label="Episode">
+    <nav class="mt-12 pt-8 border-t border-border flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.2em]" aria-label="Entry">
       {prevEp ? (
         <a href={`/episode/${prevEp.slug}`} class="text-muted hover:text-gold transition-colors py-2">
           &larr; {pad(prevEp.n)} <span class="hidden sm:inline normal-case tracking-normal font-serif italic">{prevEp.title}</span>
