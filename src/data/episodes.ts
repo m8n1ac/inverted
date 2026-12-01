@@ -3,7 +3,7 @@
  * and card copy. Homepage cards and EpisodeLayout prev/next both read this.
  * Episode pages live at /episode/<slug>.
  *
- * This registry supports the Inverted Archive, a structured set
+ * This registry supports the Reverse the Inversion archive, a structured set
  * of alternative historical account entries.
  */
 export interface EpisodeMeta {

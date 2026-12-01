@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: 'https://inverted.m8n1ac.com',
+  site: 'https://reversetheinversion.com',
   vite: {
     plugins: [tailwindcss()],
   },

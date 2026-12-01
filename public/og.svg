@@ -10,11 +10,14 @@
   <rect width="1200" height="630" fill="#0a0a0a"/>
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#c8a45a" stroke-opacity="0.28" stroke-width="1"/>
 
-  <!-- wordmark: INV(ERT)ED — gold centre, matching the site hero -->
-  <text x="588" y="262" text-anchor="middle"
+  <!-- wordmark: REVERSE THE / INV(ERS)ION — gold centre, matching the site hero -->
+  <text x="610" y="150" text-anchor="middle"
         font-family="Liberation Mono, DejaVu Sans Mono, monospace"
-        font-weight="bold" font-size="118" letter-spacing="24">
-    <tspan fill="#e8e4dc">INV</tspan><tspan fill="#c8a45a">ERT</tspan><tspan fill="#e8e4dc">ED</tspan>
+        font-weight="bold" font-size="34" letter-spacing="18" fill="#666666">REVERSE THE</text>
+  <text x="600" y="268" text-anchor="middle"
+        font-family="Liberation Mono, DejaVu Sans Mono, monospace"
+        font-weight="bold" font-size="110" letter-spacing="20">
+    <tspan fill="#e8e4dc">INV</tspan><tspan fill="#c8a45a">ERS</tspan><tspan fill="#e8e4dc">ION</tspan>
   </text>
 
   <rect x="360" y="318" width="480" height="1" fill="url(#rule)"/>
@@ -30,4 +33,8 @@
         font-size="20" letter-spacing="6" fill="#666666">
     I. CONDITIONED <tspan fill="#c8a45a">/</tspan> II. TRUTH <tspan fill="#c8a45a">/</tspan> III. WHY
   </text>
+
+  <text x="600" y="545" text-anchor="middle"
+        font-family="Liberation Mono, DejaVu Sans Mono, monospace"
+        font-size="18" letter-spacing="5" fill="#c8a45a" fill-opacity="0.8">REVERSETHEINVERSION.COM</text>
 </svg>

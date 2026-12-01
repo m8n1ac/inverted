@@ -11,12 +11,13 @@ const FRAMEWORK = [
 
 <BaseLayout
   title="Home"
-  description="INVERTED — The record reconsidered. A structured archive of alternative historical accounts."
+  description="Reverse the Inversion — The record reconsidered. A structured archive of alternative historical accounts."
 >
   <!-- ── 1. Hero ─────────────────────────────────────────────────── -->
   <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-24 sm:pt-36 pb-20 text-center">
-    <h1 class="hero-rise font-mono font-bold text-[2.6rem] sm:text-7xl md:text-8xl tracking-[0.22em] sm:tracking-[0.3em] select-none -mr-[0.22em] sm:-mr-[0.3em]">
-      INV<span class="text-gold">ERT</span>ED
+    <h1 class="font-mono font-bold select-none leading-none" aria-label="Reverse the Inversion">
+      <span class="hero-rise block text-sm sm:text-2xl md:text-3xl text-muted tracking-[0.5em] -mr-[0.5em]" aria-hidden="true">REVERSE THE</span>
+      <span class="flip-word block mt-5 sm:mt-7 text-[2.4rem] sm:text-7xl md:text-8xl tracking-[0.18em] sm:tracking-[0.25em] -mr-[0.18em] sm:-mr-[0.25em]" aria-hidden="true">INV<span class="text-gold">ERS</span>ION</span>
     </h1>
 
     <div class="gold-rule mx-auto mt-10 mb-10" aria-hidden="true"></div>
@@ -97,8 +98,21 @@ const FRAMEWORK = [
     to   { transform: translateY(0);    opacity: 1; }
   }
 
+  /* "INVERSION" arrives upside-down and turns upright: the inversion, reversed */
+  .flip-word {
+    transform-origin: 50% 55%;
+    animation: flip-upright 1.5s cubic-bezier(0.65, 0, 0.25, 1) both;
+    animation-delay: 250ms;
+  }
+
+  @keyframes flip-upright {
+    0%   { transform: perspective(900px) rotateX(180deg); opacity: 0; }
+    30%  { transform: perspective(900px) rotateX(180deg); opacity: 1; }
+    100% { transform: perspective(900px) rotateX(0deg);   opacity: 1; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .gold-rule, .hero-rise {
+    .gold-rule, .hero-rise, .flip-word {
       animation: none;
     }
   }

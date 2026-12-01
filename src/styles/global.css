@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── Inverted design tokens ───────────────────────────────────────── */
+/* ── Reverse the Inversion design tokens ───────────────────────────────────────── */
 :root {
   --gold:    #c8a45a;
   --bg:      #0a0a0a;
